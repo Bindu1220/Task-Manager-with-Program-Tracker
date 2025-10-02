@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>Task Manager</h1>
+    <div>
+    <button id="modeToggle">🌙 Dark Mode</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
+</header>
+
+  </header>
+
+  <!-- ADD TASK FORM -->
+  <section class="add-task">
+    <h2>Add New Task</h2>
+    <input type="text" id="taskTitle" placeholder="Task Title">
+    <textarea id="taskDesc" placeholder="Task Description"></textarea>
+    <input type="date" id="taskStart">
+    <input type="date" id="taskEnd">
+    <select id="taskCategory">
+      <option value="Work">Work</option>
+      <option value="Personal">Personal</option>
+      <option value="Urgent">Urgent</option>
+    </select>
+    <label>
+      <input type="file" id="taskFile" multiple>
+      Attach files (images, audio, video)
+    </label>
+    <button onclick="addTask()">➕ Add Task</button>
+  </section>
+
+  <!-- KANBAN COLUMNS -->
+  <main class="kanban">
+    <div class="column" data-category="Work">
+      <h2>📂 Work</h2>
+      <div class="task-list" id="workTasks"></div>
+    </div>
+    <div class="column" data-category="Personal">
+      <h2>🏡 Personal</h2>
+      <div class="task-list" id="personalTasks"></div>
+    </div>
+    <div class="column" data-category="Urgent">
+      <h2>⚠️ Urgent</h2>
+      <div class="task-list" id="urgentTasks"></div>
+    </div>
+  </main>
+
+  <!-- PROGRESS -->
+  <div class="progress-container">
+    <h3>Overall Progress</h3>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
